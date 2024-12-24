@@ -2,9 +2,7 @@ package net.calebscode.aoc.solutions;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -84,46 +82,46 @@ public class AOC2024_Day20 extends BasicSolution<Long> {
 		var pathWithoutSkips = pathfinder.pathfind(startLocations);
 		var timeWithoutSkips = pathWithoutSkips.getTotalCost();
 		
+		var pathPoints = new HashSet<PathPoint>();
+		for (int i = 0; i < pathWithoutSkips.getPath().size(); i++) {
+			var point = pathWithoutSkips.getPath().get(i);
+			var distance = pathWithoutSkips.getPath().size() - i - 1;
+			pathPoints.add(new PathPoint(point, distance));
+		}
+
+		// Change this for real/test input
+		int allocatedSkipPicoseconds = 20;
 		
-		var allPaths = new ArrayList<SkipState>();
-		var visited = new HashSet<SkipState>();
-		var visitQueue = new LinkedList<SkipState>();	
+		var allTimeSavingSkips = pathPoints.parallelStream()
+				.flatMap(from -> pathPoints.parallelStream()
+					.filter(to -> !from.equals(to))
+					.filter(to -> from.pos.manhattanDistance(to.pos) <= allocatedSkipPicoseconds)
+					.filter(to -> from.distanceFromEnd - to.distanceFromEnd > from.pos.manhattanDistance(to.pos))
+					.map(to -> new PathSkip(from, to)))
+				.toList();
 		
-		var startStates = startLocations.stream().map(pos -> new SkipState(pos, 20, false, Set.of())).toList();
-		visited.addAll(startStates);
-		visitQueue.addAll(startStates);
+		var skipsByTimeSavings = allTimeSavingSkips.parallelStream()
+				.collect(Collectors.groupingBy(skip -> skip.from.distanceFromEnd - skip.to.distanceFromEnd - skip.from.pos.manhattanDistance(skip.to.pos)));
 		
-		while (!visitQueue.isEmpty()) {
-			System.out.println("To visit: " + visitQueue.size());
-			var current = visitQueue.poll();
+		// Change this for test/real input
+		var timeSavingsThreshhold = 100;
+		
+		long skipsMeetingThreshhold = 0;
+		var timesSaved = new ArrayList<>(skipsByTimeSavings.keySet());
+		Collections.sort(timesSaved);
+		for (var timeSaved : timesSaved) {
+			var numPaths = skipsByTimeSavings.get(timeSaved).size();
+			System.out.printf("%3d skips that save %3d picoseconds.\n", numPaths, timeSaved);
 			
-			// Found end, log it!
-			if (racetrack.get(current.pos) == 'E') {
-				allPaths.add(current);
-				continue;
-			}
-			
-			var adjacent = getAdjacent(racetrack, current, goal, timeWithoutSkips - 50);
-			for (var state : adjacent) {
-				if (!visited.contains(state)) {
-					visited.add(state);
-					visitQueue.add(state);
-				}
+			if (timeSaved >= timeSavingsThreshhold) {
+				skipsMeetingThreshhold += numPaths;
 			}
 		}
 		
-		var groupedAllPaths = allPaths.parallelStream()
-				.filter(state -> state.visited.size() < timeWithoutSkips)
-				.collect(Collectors.groupingBy(state -> state.visited.size()));
+		System.out.println("---");
+		System.out.printf("%3d skips saving at least %d picoseconds.\n", skipsMeetingThreshhold, timeSavingsThreshhold);
 		
-		var times = new ArrayList<>(groupedAllPaths.keySet());
-		Collections.sort(times, Comparator.reverseOrder());
-		for (var time : times) {
-			var numPaths = groupedAllPaths.get(time).size();
-			System.out.printf("%3d skips that save %3d picoseconds.\n", numPaths, timeWithoutSkips - time);
-		}
-		
-		return -1L;
+		return skipsMeetingThreshhold;
 	}
 	
 	private Set<SkipState> getAdjacent(Grid<Character> racetrack, SkipState current, Point2D goal, int maxLength) {
@@ -203,5 +201,7 @@ public class AOC2024_Day20 extends BasicSolution<Long> {
 	}
 	
 	private record SkipState(Point2D pos, int skipsLeft, boolean skipping, Set<Point2D> visited) {}
-
+	private record PathPoint(Point2D pos, int distanceFromEnd) {}
+	private record PathSkip(PathPoint from, PathPoint to) {}
+	
 }

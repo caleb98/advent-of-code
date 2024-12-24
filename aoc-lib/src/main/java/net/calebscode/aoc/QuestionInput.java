@@ -82,9 +82,15 @@ public class QuestionInput {
 			chars[i] = line.chars().mapToObj(c -> (char) c).toList().toArray(new Character[line.length()]);
 		}
 		
-		Utils.transpose(chars);
+		Character[][] transposed = new Character[chars[0].length][];
+		for (int row = 0; row < chars.length; row++) {
+			for (int col = 0; col < chars[row].length; col++) {
+				if (transposed[col] == null) transposed[col] = new Character[chars.length];
+				transposed[col][row] = chars[row][col];
+			}
+		}
 
-		return chars;
+		return transposed;
 	}
 	
 	public char[][] asCharArray() {
