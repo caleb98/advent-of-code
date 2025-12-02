@@ -1,9 +1,0 @@
-{
-	"editor.autoIndent": "full",
-	"editor.detectIndentation": false,
-	"editor.insertSpaces": false,
-	"editor.parameterHints.enabled": false,
-	"editor.tabSize": 4,
-	"files.trimTrailingWhitespace": true,
-	"java.configuration.updateBuildConfiguration": "interactive"
-}

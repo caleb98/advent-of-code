@@ -1,0 +1,116 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqadil1iq5yf0"]
+
+[ext_resource type="Script" uid="uid://cbb7ohyv0iawt" path="res://01/day_01.gd" id="1_jkkri"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3i8b"]
+bg_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.16206557, 0.16206557, 0.16206563, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4vn5p"]
+line_spacing = 0.0
+font_size = 100
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jkkri"]
+
+[node name="Day_01" type="Node2D"]
+script = ExtResource("1_jkkri")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+
+[node name="InputPanel" type="PanelContainer" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v3i8b")
+
+[node name="InstructionsInput" type="TextEdit" parent="CanvasLayer/CenterContainer/VBoxContainer/InputPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Paste instructions..."
+
+[node name="SolveButton" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Solve"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CurrentValuePanel" type="PanelContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v3i8b")
+
+[node name="ValueLabel" type="Label" parent="CanvasLayer/CenterContainer/VBoxContainer/HBoxContainer/CurrentValuePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "50"
+label_settings = SubResource("LabelSettings_4vn5p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstructionPanel" type="PanelContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v3i8b")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/HBoxContainer/InstructionPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="InstructionsLabel" type="RichTextLabel" parent="CanvasLayer/CenterContainer/VBoxContainer/HBoxContainer/InstructionPanel/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+shortcut_keys_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="ZeroCountPanel" type="PanelContainer" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v3i8b")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/ZeroCountPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/ZeroCountPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/CenterContainer/VBoxContainer/ZeroCountPanel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "Zeros (+Crossings):"
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/CenterContainer/VBoxContainer/ZeroCountPanel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jkkri")
+
+[node name="ZeroCountLabel" type="Label" parent="CanvasLayer/CenterContainer/VBoxContainer/ZeroCountPanel/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0 (0)"
+
+[connection signal="pressed" from="CanvasLayer/CenterContainer/VBoxContainer/SolveButton" to="." method="_on_solve_button_pressed"]
