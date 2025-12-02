@@ -3,12 +3,18 @@ class_name Solver extends Node
 
 ## Converts a duration into a scaled duration based on the current time scale.
 func time(duration: float) -> float:
+	if TimeSettings.time_scale == TimeSettings.MAX_TIME_SCALE:
+		return 0.0
+	
 	return duration / TimeSettings.time_scale
 
 
 ## Converts a duration into a scaled duration based on the current time scale,
 ## but only if the scaled duration is less than the provided duration.
 func time_max(duration: float) -> float:
+	if TimeSettings.time_scale == TimeSettings.MAX_TIME_SCALE:
+		return 0.0
+	
 	return minf(duration, time(duration))
 
 

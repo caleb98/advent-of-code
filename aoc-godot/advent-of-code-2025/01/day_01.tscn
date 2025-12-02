@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://cqadil1iq5yf0"]
+[gd_scene load_steps=6 format=3 uid="uid://cqadil1iq5yf0"]
 
 [ext_resource type="Script" uid="uid://cbb7ohyv0iawt" path="res://01/day_01.gd" id="1_jkkri"]
+[ext_resource type="PackedScene" uid="uid://d4gmwykmqfoik" path="res://lib/time_settings_panel/time_settings_panel.tscn" id="2_xmx3b"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3i8b"]
 bg_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
@@ -112,5 +113,8 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_jkkri")
 unique_name_in_owner = true
 layout_mode = 2
 text = "0 (0)"
+
+[node name="TimeSettingsPanel" parent="CanvasLayer/CenterContainer/VBoxContainer" instance=ExtResource("2_xmx3b")]
+layout_mode = 2
 
 [connection signal="pressed" from="CanvasLayer/CenterContainer/VBoxContainer/SolveButton" to="." method="_on_solve_button_pressed"]
