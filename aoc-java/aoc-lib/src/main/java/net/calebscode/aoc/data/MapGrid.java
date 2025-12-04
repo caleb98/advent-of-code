@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiFunction;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -112,6 +113,14 @@ public class MapGrid<T> implements Grid<T> {
 	public Set<Point2D> getPointsWhere(TriPredicate<Integer, Integer, T> matcher) {
 		return elements.entrySet().parallelStream()
 				.filter(entry -> matcher.test(entry.getKey().getX(), entry.getKey().getY(), entry.getValue()))
+				.map(entry -> entry.getKey())
+				.collect(Collectors.toSet());
+	}
+	
+	@Override
+	public Set<Point2D> getPointsWhere(BiPredicate<Point2D, T> matcher) {
+		return elements.entrySet().parallelStream()
+				.filter(entry -> matcher.test(entry.getKey(), entry.getValue()))
 				.map(entry -> entry.getKey())
 				.collect(Collectors.toSet());
 	}

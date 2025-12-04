@@ -184,7 +184,7 @@ public class QuestionInput {
 		return tArray;
 	}
 	
-	public <T> MapGrid<T> asGridFromIntegers(Function<Integer, T> converter, boolean wrap, boolean expand) {
+	public <T> MapGrid<T> asGridFromIntegers(Function<Integer, T> converter, boolean wrap) {
 		var tArray = convertIntegerArray(converter);		
 		return new MapGrid<T>(tArray, wrap);
 	}
@@ -195,11 +195,11 @@ public class QuestionInput {
 		return new MapGrid<T>(tArray, wrap, outOfBoundsSupplier);
 	}
 	
-	public MapGrid<Character> asCharacterGrid(boolean wrap, boolean expand) {
+	public MapGrid<Character> asCharacterGrid(boolean wrap) {
 		return new MapGrid<Character>(asCharacterArray(), wrap);
 	}
 	
-	public MapGrid<Character> asCharacterGrid(boolean wrap, boolean expand, BiFunction<Integer, Integer, Character> outOfBoundsSupplier) {
+	public MapGrid<Character> asCharacterGrid(boolean wrap, BiFunction<Integer, Integer, Character> outOfBoundsSupplier) {
 		return new MapGrid<Character>(asCharacterArray(), wrap, outOfBoundsSupplier);
 	}
 

@@ -2,12 +2,12 @@ package net.calebscode.aoc;
 
 import java.io.IOException;
 
-import net.calebscode.aoc.solutions.AOC2025_Day03;
+import net.calebscode.aoc.solutions.AOC2025_Day04;
 
 public class AOC2025 {
 	public static void main(String[] args) throws IOException {
 
-		new AOC2025_Day03().run();
-		
+		new AOC2025_Day04().run();
+
 	}
 }

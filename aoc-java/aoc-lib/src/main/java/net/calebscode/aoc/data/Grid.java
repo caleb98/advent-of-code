@@ -26,6 +26,7 @@ public interface Grid<T> {
 	
 	public Set<Point2D> getPointsWhere(Predicate<T> matcher);
 	public Set<Point2D> getPointsWhere(TriPredicate<Integer, Integer, T> matcher);
+	public Set<Point2D> getPointsWhere(BiPredicate<Point2D, T> matcher);
 	public <R> Grid<R> map(TriFunction<Integer, Integer, T, R> mapper);
 	public Grid<T> filter(TriPredicate<Integer, Integer, T> filter);
 	

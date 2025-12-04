@@ -17,7 +17,7 @@ public class AOC2024_Day16 extends BasicSolution<Long> {
 	
 	@Override
 	public Long solveFirst() {
-		MapGrid<Character> maze = input.asCharacterGrid(false, false);
+		MapGrid<Character> maze = input.asCharacterGrid(false);
 		
 		var pathfinder = new DijkstraPathfinder<State>(
 			state -> getNextStates(state, maze),
@@ -33,7 +33,7 @@ public class AOC2024_Day16 extends BasicSolution<Long> {
 
 	@Override
 	public Long solveSecond() {
-		MapGrid<Character> maze = input.asCharacterGrid(false, false);
+		MapGrid<Character> maze = input.asCharacterGrid(false);
 		
 		var pathfinder = new DijkstraPathfinder<State>(
 			state -> getNextStates(state, maze),

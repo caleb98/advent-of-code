@@ -1,5 +1,9 @@
 package net.calebscode.aoc.util;
 
+import java.util.function.Function;
+
+import net.calebscode.aoc.data.Grid;
+
 public class PrintUtils {
 
 	public static <T> void printArray(T[] array) {
@@ -107,6 +111,20 @@ public class PrintUtils {
             }
         }
         print2DArray(wrappedArray);
+    }
+    
+    public static <T> void printGrid(Grid<T> grid) {
+    	printGrid(grid, Object::toString);
+    }
+    
+    public static <T> void printGrid(Grid<T> grid, Function<T, String> toString) {
+    	for (int row = 0; row < grid.getHeight(); row++) {
+    		for (int col = 0; col < grid.getWidth(); col++) {
+    			var element = grid.get(col, row);
+    			System.out.print(toString.apply(element));
+    		}
+    		System.out.println();
+    	}
     }
 	
 }
