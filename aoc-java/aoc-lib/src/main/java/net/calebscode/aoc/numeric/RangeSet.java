@@ -11,7 +11,19 @@ public class RangeSet {
 	public RangeSet() {
 		ranges = new HashSet<>();
 	}
+	
+	public RangeSet(Range from) {
+		ranges = new HashSet<>();
+		ranges.add(from);
+	}
+	
+	public RangeSet(RangeSet from) {
+		ranges = new HashSet<>(from.ranges);
+	}
 
+	/**
+	 * @return the sum of the lengths of each range in this set
+	 */
 	public long length() {
 		return ranges.stream().mapToLong(Range::length).sum();
 	}
@@ -36,6 +48,12 @@ public class RangeSet {
 
 		ranges.add(current);
 	}
+	
+	public RangeSet with(Range range) {
+		var setWithRange = new RangeSet(this);
+		setWithRange.add(range);
+		return setWithRange;
+	}
 
 	public RangeSet union(RangeSet other) {
 		RangeSet union = new RangeSet();
@@ -46,4 +64,7 @@ public class RangeSet {
 		return union;
 	}
 
+	public boolean contains(long value) {
+		return ranges.stream().anyMatch(r -> r.contains(value));
+	}
 }
