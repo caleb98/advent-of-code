@@ -11,6 +11,12 @@ public class Range {
 	private long end; // non-inclusive
 
 	public Range(long start, long end) {
+		if (start > end) {
+			var tmp = start;
+			start = end;
+			end = tmp;
+		}
+		
 		this.start = start;
 		this.end = end;
 	}

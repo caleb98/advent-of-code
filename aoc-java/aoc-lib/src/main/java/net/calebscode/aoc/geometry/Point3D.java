@@ -59,5 +59,9 @@ public class Point3D {
 			&& Objects.equals(y, other.y)
 			&& Objects.equals(z, other.z);
 	}
+	
+	public static double distance(Point3D a, Point3D b) {
+		return a.distance(b);
+	}
 
 }
