@@ -2,7 +2,7 @@ use std::{collections::HashMap, error::Error};
 
 use aoc_lib::solve;
 
-fn solve_part_one(input: String, counts: &mut HashMap<String, i64>) {
+fn solve_part_one(input: &str, counts: &mut HashMap<String, i64>) {
     for line in input.lines() {
         let count = counts.entry(line.to_string()).or_default();
         *count += 1;
@@ -25,7 +25,7 @@ fn solve_part_one(input: String, counts: &mut HashMap<String, i64>) {
     println!("\nProduct: {product}");
 }
 
-fn solve_part_two(input: String, counts: &mut HashMap<String, i64>) {
+fn solve_part_two(_: &str, counts: &mut HashMap<String, i64>) {
     let mut counts: Vec<_> = counts.iter().collect();
     counts.sort_by_key(|(_, count)| *count);
     let counts = &counts[..3];

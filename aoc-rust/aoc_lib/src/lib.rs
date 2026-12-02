@@ -37,13 +37,12 @@ pub fn solve(mut solvers: Vec<Box<dyn Solver>>) -> Result<(), Box<dyn Error>> {
         .ok_or(format!("No solver found for day {day}"))?;
 
     let input = read_from_puzzle_input(year, day)?;
-    solver.set_input(input);
 
     println!("=== Solving  Part 1 ===");
-    solver.part_one();
+    solver.part_one(&input);
     println!("=== Finished Part 1 ===\n");
     println!("=== Solving  Part 2 ===");
-    solver.part_two();
+    solver.part_two(&input);
     println!("=== Finished Part 2 ===\n");
 
     Ok(())
@@ -53,7 +52,7 @@ pub fn solve(mut solvers: Vec<Box<dyn Solver>>) -> Result<(), Box<dyn Error>> {
 macro_rules! solve {
     ($($e:expr),+) => {
         $crate::solve(vec![
-            $($crate::solver::IntoSolver::into_solver(Box::new($e))),+
+            $(Box::<dyn $crate::solver::Solver>::from($e)),+
         ])
     };
 }

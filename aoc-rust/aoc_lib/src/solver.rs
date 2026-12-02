@@ -1,122 +1,70 @@
 pub trait Solver {
-    fn set_input(&mut self, input: String);
-    fn part_one(&mut self);
-    fn part_two(&mut self);
+    fn part_one(&mut self, input: &str);
+    fn part_two(&mut self, input: &str);
 }
 
-pub trait IntoSolver {
-    fn into_solver(self: Box<Self>) -> Box<dyn Solver>;
-}
-
-impl<T> IntoSolver for T
-where
-    T: Into<Box<dyn Solver>>,
-{
-    fn into_solver(self: Box<T>) -> Box<dyn Solver> {
-        T::into(*self)
-    }
-}
-
-pub(crate) struct FnSolver<A, B> {
-    input: String,
-    part_one: Option<A>,
-    part_two: Option<B>,
-}
-
-impl<A, B> Solver for FnSolver<A, B>
-where
-    A: FnMut(String) + 'static,
-    B: FnMut(String) + 'static,
-{
-    fn set_input(&mut self, input: String) {
-        self.input = input;
-    }
-
-    fn part_one(&mut self) {
-        match &mut self.part_one {
-            Some(part_one) => part_one(self.input.clone()),
-            None => println!("part one not implemented"),
-        }
-    }
-
-    fn part_two(&mut self) {
-        match &mut self.part_two {
-            Some(part_two) => part_two(self.input.clone()),
-            None => println!("part two not implemented"),
-        }
-    }
-}
-
-pub(crate) struct StatefulFnSolver<A, B, S> {
-    input: String,
+struct FnSolver<S, A, B> {
     state: S,
-    part_one: Option<A>,
-    part_two: Option<B>,
+    part_one: A,
+    part_two: B,
 }
 
-impl<A, B, S> Solver for StatefulFnSolver<A, B, S>
+impl<S, A, B> Solver for FnSolver<S, A, B>
 where
-    A: FnMut(String, &mut S) + 'static,
-    B: FnMut(String, &mut S) + 'static,
+    A: FnMut(&str, &mut S),
+    B: FnMut(&str, &mut S),
 {
-    fn set_input(&mut self, input: String) {
-        self.input = input;
+    fn part_one(&mut self, input: &str) {
+        (self.part_one)(input, &mut self.state)
     }
 
-    fn part_one(&mut self) {
-        match &mut self.part_one {
-            Some(part_one) => part_one(self.input.clone(), &mut self.state),
-            None => println!("part one not implemented"),
-        }
+    fn part_two(&mut self, input: &str) {
+        (self.part_two)(input, &mut self.state)
     }
+}
 
-    fn part_two(&mut self) {
-        match &mut self.part_two {
-            Some(part_two) => part_two(self.input.clone(), &mut self.state),
-            None => println!("part two not implemented"),
-        }
+fn elide_state(mut func: impl FnMut(&str)) -> impl FnMut(&str, &mut ()) {
+    move |i, _| func(i)
+}
+
+impl<A> From<(A,)> for Box<dyn Solver>
+where
+    A: FnMut(&str) + 'static,
+{
+    fn from((part_one,): (A,)) -> Self {
+        Box::new(FnSolver {
+            state: (),
+            part_one: elide_state(part_one),
+            part_two: elide_state(|_| {}),
+        })
     }
 }
 
 impl<A, B> From<(A, B)> for Box<dyn Solver>
 where
-    A: FnMut(String) + 'static,
-    B: FnMut(String) + 'static,
+    A: FnMut(&str) + 'static,
+    B: FnMut(&str) + 'static,
 {
     fn from((part_one, part_two): (A, B)) -> Self {
         Box::new(FnSolver {
-            input: String::new(),
-            part_one: Some(part_one),
-            part_two: Some(part_two),
+            state: (),
+            part_one: elide_state(part_one),
+            part_two: elide_state(part_two),
         })
     }
 }
 
-impl<A, B, S> From<(A, B, S)> for Box<dyn Solver>
+impl<S, A, B> From<(A, B, S)> for Box<dyn Solver>
 where
-    A: FnMut(String, &mut S) + 'static,
-    B: FnMut(String, &mut S) + 'static,
     S: 'static,
+    A: FnMut(&str, &mut S) + 'static,
+    B: FnMut(&str, &mut S) + 'static,
 {
-    fn from((part_one, part_two, default_state): (A, B, S)) -> Self {
-        Box::new(StatefulFnSolver {
-            input: String::new(),
-            state: default_state,
-            part_one: Some(part_one),
-            part_two: Some(part_two),
-        })
-    }
-}
-
-impl<T> From<(T,)> for Box<dyn Solver>
-where
-    T: FnMut(String) + 'static,
-{
-    fn from((part_one,): (T,)) -> Self {
-        Box::new(FnSolver::<T, T> {
-            input: String::new(),
-            part_one: Some(part_one),
-            part_two: None,
+    fn from((part_one, part_two, state): (A, B, S)) -> Self {
+        Box::new(FnSolver {
+            state,
+            part_one,
+            part_two,
         })
     }
 }
