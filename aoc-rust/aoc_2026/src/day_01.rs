@@ -1,0 +1,42 @@
+use std::collections::HashMap;
+
+pub fn part_one(input: &str, counts: &mut HashMap<String, i64>) {
+    for line in input.lines() {
+        let count = counts.entry(line.to_string()).or_default();
+        *count += 1;
+    }
+
+    let mut counts: Vec<_> = counts.iter().collect();
+    counts.sort_by_key(|(_, count)| -*count);
+    let counts = &counts[..3];
+
+    println!("Top three ID:");
+    for (id, count) in counts {
+        println!("\t{id}: {count}")
+    }
+
+    let product: i64 = counts
+        .iter()
+        .filter_map(|(id, _)| id.parse::<i64>().ok())
+        .product();
+
+    println!("\nProduct: {product}");
+}
+
+pub fn part_two(_: &str, counts: &mut HashMap<String, i64>) {
+    let mut counts: Vec<_> = counts.iter().collect();
+    counts.sort_by_key(|(_, count)| *count);
+    let counts = &counts[..3];
+
+    println!("Bottom three ID:");
+    for (id, count) in counts {
+        println!("\t{id}: {count}")
+    }
+
+    let product: i64 = counts
+        .iter()
+        .filter_map(|(id, _)| id.parse::<i64>().ok())
+        .product();
+
+    println!("\nProduct: {product}");
+}
