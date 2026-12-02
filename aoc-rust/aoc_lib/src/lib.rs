@@ -25,10 +25,10 @@ pub fn read_from_puzzle_input(year: &str, day: &str) -> io::Result<String> {
     fs::read_to_string(path)
 }
 
-pub fn solve(mut solvers: Vec<Box<dyn Solver>>) -> Result<(), Box<dyn Error>> {
+pub fn solve(year: &str, mut solvers: Vec<Box<dyn Solver>>) -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = env::args().collect();
-    let [_, year, day] = args.as_slice() else {
-        println!("Usage: {} <year> <day>", args[0]);
+    let [_, day] = args.as_slice() else {
+        println!("Usage: {} <day>", args[0]);
         return Ok(());
     };
 
@@ -50,9 +50,12 @@ pub fn solve(mut solvers: Vec<Box<dyn Solver>>) -> Result<(), Box<dyn Error>> {
 
 #[macro_export]
 macro_rules! solve {
-    ($($e:expr),+) => {
-        $crate::solve(vec![
-            $(Box::<dyn $crate::solver::Solver>::from($e)),+
-        ])
+    ($y:expr, $($e:expr),+) => {
+        $crate::solve(
+            $y,
+            vec![
+                $(Box::<dyn $crate::solver::Solver>::from($e)),+
+            ]
+        )
     };
 }
