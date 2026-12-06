@@ -10,6 +10,7 @@ mod day_03;
 mod day_04;
 mod day_05;
 mod day_06;
+mod day_07;
 
 pub fn main() -> Result<(), Box<dyn Error>> {
     solve!(
@@ -19,6 +20,7 @@ pub fn main() -> Result<(), Box<dyn Error>> {
         (day_03::part_one, day_03::part_two, TreeData::default()),
         (day_04::part_one, day_04::part_two),
         (day_05::part_one, day_05::part_two),
-        (day_06::part_one, day_06::part_two, WireData::default())
+        (day_06::part_one, day_06::part_two, WireData::default()),
+        (day_07::part_one,)
     )
 }
