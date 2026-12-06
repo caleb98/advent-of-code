@@ -2,7 +2,7 @@ use std::{collections::HashMap, error::Error};
 
 use aoc_lib::solve;
 
-use crate::day_03::TreeData;
+use crate::{day_03::TreeData, day_06::WireData};
 
 mod day_01;
 mod day_02;
@@ -19,6 +19,6 @@ pub fn main() -> Result<(), Box<dyn Error>> {
         (day_03::part_one, day_03::part_two, TreeData::default()),
         (day_04::part_one, day_04::part_two),
         (day_05::part_one, day_05::part_two),
-        (day_06::part_one,)
+        (day_06::part_one, day_06::part_two, WireData::default())
     )
 }
