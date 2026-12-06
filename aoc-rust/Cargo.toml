@@ -8,3 +8,4 @@ default-members = ["aoc_2026"]
 
 [workspace.dependencies]
 aoc_lib = { path = "aoc_lib" }
+itertools = "0.15.0"

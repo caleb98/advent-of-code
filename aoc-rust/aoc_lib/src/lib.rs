@@ -2,6 +2,8 @@ use std::{env, error::Error, fs, io, path::Path};
 
 use crate::solver::Solver;
 
+pub mod coord;
+pub mod numerics;
 pub mod solver;
 
 pub fn read_from_stdin() -> io::Result<String> {
