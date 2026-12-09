@@ -73,6 +73,8 @@ fn find_matching_grid(fixed: Vec<(i64, (i64, i64))>, data: &WireData) -> Grid {
             .chain(data.connections.get(&s).unwrap().iter())
             .chain(data.connections.get(&w).unwrap().iter())
             .collect();
+
+        while let Some(visit) = queue.pop_front() {}
     }
 
     panic!("Couldn't find a matching gid.");

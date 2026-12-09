@@ -11,6 +11,7 @@ mod day_04;
 mod day_05;
 mod day_06;
 mod day_07;
+mod day_08;
 
 pub fn main() -> Result<(), Box<dyn Error>> {
     solve!(
@@ -21,6 +22,7 @@ pub fn main() -> Result<(), Box<dyn Error>> {
         (day_04::part_one, day_04::part_two),
         (day_05::part_one, day_05::part_two),
         (day_06::part_one, day_06::part_two, WireData::default()),
-        (day_07::part_one,)
+        (day_07::part_one,),
+        (day_08::part_one, day_08::part_two)
     )
 }
