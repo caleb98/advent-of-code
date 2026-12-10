@@ -44,6 +44,15 @@ where
     }
 }
 
+impl<T> Default for Grid<T, NoDefault>
+where
+    T: Copy,
+{
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Grid<char, NoDefault> {
     pub fn from_input(input: &str) -> Self {
         let mut grid = Self::new();
@@ -159,7 +168,10 @@ impl Display for Grid<char, WithDefault<char>> {
     }
 }
 
-impl<T, D> Grid<T, D> {
+impl<T, D> Grid<T, D>
+where
+    T: Eq + PartialEq,
+{
     pub fn insert(&mut self, coord: Coord, value: T) -> Option<T> {
         self.x_min = Some(self.x_min.unwrap_or(coord.x).min(coord.x));
         self.y_min = Some(self.y_min.unwrap_or(coord.y).min(coord.y));
@@ -194,5 +206,19 @@ impl<T, D> Grid<T, D> {
             return 0..0;
         };
         y_min..y_max + 1
+    }
+
+    pub fn all_coords(&self) -> impl Iterator<Item = &Coord> {
+        self.entries.keys()
+    }
+
+    pub fn get_coords_with_value(&self, value: T) -> Vec<&Coord> {
+        let mut matching = Vec::new();
+        for (coord, t) in self.entries.iter() {
+            if *t == value {
+                matching.push(coord);
+            }
+        }
+        matching
     }
 }

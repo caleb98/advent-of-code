@@ -32,7 +32,7 @@ fn resolve_damaged(neighbors: [char; 4]) -> Option<char> {
     //     neighbors.iter().collect::<String>()
     // );
 
-    use Connect::{No, Unk, Yes};
+    use Connect::{No, Yes};
 
     match connections {
         [No, No, _, _] => Some('7'),

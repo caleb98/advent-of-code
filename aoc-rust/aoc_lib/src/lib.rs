@@ -4,6 +4,8 @@ use crate::solver::Solver;
 
 pub mod coord;
 pub mod grid;
+pub mod input;
+pub mod pathfind;
 pub mod solver;
 
 pub fn read_from_stdin() -> io::Result<String> {

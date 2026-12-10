@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 fn walk_down(target: i64) -> i64 {
     let mut i = 0;
     let mut n = 0;
