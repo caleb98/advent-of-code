@@ -10,19 +10,19 @@ pub struct WireData {
 }
 
 struct Grid {
-    fixed: HashMap<(i64, i64), i64>,
-    nodes: HashMap<i64, (i64, i64)>,
+    fixed: HashMap<Coord, i64>,
+    nodes: HashMap<i64, Coord>,
 }
 
 impl Grid {
-    fn new(fixed: HashMap<(i64, i64), i64>) -> Self {
+    fn new(fixed: HashMap<Coord, i64>) -> Self {
         Self {
             fixed,
             nodes: HashMap::default(),
         }
     }
 
-    fn extend(mut self, node: i64, pos: (i64, i64)) -> Option<Self> {
+    fn extend(mut self, node: i64, pos: Coord) -> Option<Self> {
         if self.nodes.contains_key(&node) {
             return None;
         }
@@ -35,7 +35,7 @@ impl Grid {
         Some(self)
     }
 
-    fn get_pos(&self, node: i64) -> Option<(i64, i64)> {
+    fn get_pos(&self, node: i64) -> Option<Coord> {
         self.nodes.get(&node).copied()
     }
 
@@ -44,7 +44,7 @@ impl Grid {
     }
 }
 
-fn find_matching_grid(fixed: Vec<(i64, (i64, i64))>, data: &WireData) -> Grid {
+fn find_matching_grid(fixed: Vec<(i64, Coord)>, data: &WireData) -> Grid {
     let (start_node, start_pos) = fixed[0];
     let cons = data.connections.get(&start_node).unwrap();
     let fixed: HashMap<_, _> = fixed.iter().map(|&(n, p)| (p, n)).collect();
